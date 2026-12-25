@@ -24,15 +24,13 @@ function resolveRoute(urlPath) {
   const cleanPath = urlPath.split("?")[0].replace(/\/+$/, "") || "/";
 
   if (cleanPath === "/") return join(ROOT, "index.html");
-  if (cleanPath === "/projects") return join(ROOT, "pages/projects.html");
-  if (cleanPath === "/about") return join(ROOT, "pages/about.html");
-  if (cleanPath === "/contact") return join(ROOT, "pages/contact.html");
-  if (cleanPath.startsWith("/projects/")) {
-    const slug = cleanPath.replace("/projects/", "");
-    return join(ROOT, `pages/project-details/${slug}.html`);
+
+  const htmlPath = join(ROOT, `${cleanPath.slice(1)}.html`);
+  if (existsSync(htmlPath) && statSync(htmlPath).isFile()) {
+    return htmlPath;
   }
 
-  const directPath = join(ROOT, cleanPath);
+  const directPath = join(ROOT, cleanPath.slice(1));
   if (existsSync(directPath) && statSync(directPath).isFile()) {
     return directPath;
   }
