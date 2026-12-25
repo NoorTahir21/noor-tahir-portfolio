@@ -1,0 +1,20 @@
+{
+  "name": "noor-portfolio",
+  "version": "1.0.0",
+  "description": "Custom-coded static recreation of Noor Tahir's Framer portfolio",
+  "private": true,
+  "scripts": {
+    "build:vendor": "node scripts/copy-vendor.mjs",
+    "build:css": "tailwindcss -i src/css/input.css -o dist/output.css --minify",
+    "build": "npm run build:vendor && npm run build:css",
+    "dev": "node scripts/dev.mjs",
+    "serve": "node scripts/dev-server.mjs"
+  },
+  "dependencies": {
+    "gsap": "^3.15.1"
+  },
+  "devDependencies": {
+    "@tailwindcss/cli": "^4.3.5",
+    "tailwindcss": "^4.3.5"
+  }
+}

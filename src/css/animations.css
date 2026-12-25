@@ -1,0 +1,11 @@
+/* Reduced-motion & subtle hover/transition helpers */
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .signal-pulse {
+    display: none;
+  }
+}

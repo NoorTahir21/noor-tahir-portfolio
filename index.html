@@ -1,0 +1,528 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Noor Tahir — WordPress &amp; Shopify Developer</title>
+  <meta name="description" content="Portfolio of Noor Tahir, a WordPress and Shopify developer based in Lahore with 3.5+ years of experience building fast, scalable, conversion-focused websites." />
+  <meta property="og:title" content="Noor Tahir — WordPress &amp; Shopify Developer" />
+  <meta property="og:description" content="WordPress and Shopify developer based in Lahore building fast, scalable, and conversion-focused websites." />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="/assets/images/profile/noor-tahir-portrait.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" type="image/svg+xml" href="/assets/icons/favicon.svg" />
+  <link rel="stylesheet" href="/dist/output.css" />
+  <script defer src="/dist/vendor/gsap.min.js"></script>
+  <script defer src="/dist/vendor/ScrollTrigger.min.js"></script>
+  <script type="module" src="/src/js/main.js"></script>
+</head>
+<body data-page="home" class="bg-bg-primary text-text-primary min-h-screen">
+  <div id="site-header"></div>
+
+  <main class="pt-[58px] md:pt-[68px]">
+    <!-- ==================== HERO SECTION ==================== -->
+    <section id="hero" class="relative overflow-hidden bg-dot-grid pt-12 pb-16 md:pt-20 md:pb-24">
+      <img
+        src="/assets/images/backgrounds/hero-background-layer.png"
+        alt=""
+        aria-hidden="true"
+        class="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-20"
+      />
+      <!-- Ambient star dots (animated in Phase 5) -->
+      <div id="hero-particles" aria-hidden="true" class="pointer-events-none absolute inset-0">
+        <span data-particle class="absolute top-[18%] left-[12%] h-1 w-1 rounded-full bg-white/40"></span>
+        <span data-particle class="absolute top-[32%] left-[48%] h-1 w-1 rounded-full bg-white/30"></span>
+        <span data-particle class="absolute top-[14%] right-[22%] h-1 w-1 rounded-full bg-white/50"></span>
+        <span data-particle class="absolute bottom-[28%] left-[26%] h-1 w-1 rounded-full bg-white/35"></span>
+        <span data-particle class="absolute bottom-[22%] right-[14%] h-1 w-1 rounded-full bg-white/40"></span>
+        <span data-particle class="absolute top-[46%] left-[18%] h-0.5 w-0.5 rounded-full bg-white/45"></span>
+        <span data-particle class="absolute top-[60%] right-[32%] h-1 w-1 rounded-full bg-white/25"></span>
+      </div>
+
+      <div class="container-site relative z-10">
+        <div class="flex flex-col md:flex-row md:items-start md:justify-between gap-10 md:gap-12 mb-12 md:mb-16">
+          <!-- Hero Left: Eyebrow + Display Heading -->
+          <div class="flex-1">
+            <p class="text-eyebrow text-text-muted mb-5">DEVFOLIO — 2024</p>
+            <h1 class="heading-display font-display-features text-[51px] md:text-[120px]">
+              <span class="block text-text-primary">HEY, I’M</span>
+              <span class="block text-accent">NOOR TAHIR_</span>
+            </h1>
+          </div>
+
+          <!-- Hero Right: Portrait + DEV Signal Badge -->
+          <div class="flex flex-col items-center w-full max-w-[289px] mx-auto md:mx-0 shrink-0">
+            <div class="w-full aspect-square overflow-hidden border border-border-subtle bg-surface-card mb-4">
+              <img
+                src="/assets/images/profile/noor-tahir-portrait.jpg"
+                alt="Noor Tahir"
+                class="h-full w-full object-cover"
+              />
+            </div>
+            <div class="flex w-full items-center gap-3">
+              <div class="flex-1 flex flex-col gap-1.5">
+                <div class="signal-line"><span class="signal-pulse"></span></div>
+                <div class="signal-line"><span class="signal-pulse"></span></div>
+                <div class="signal-line"><span class="signal-pulse"></span></div>
+              </div>
+              <span class="inline-flex h-8 w-12 items-center justify-center rounded border border-border-subtle bg-surface-card font-mono text-[11px] font-bold tracking-[0.12em] text-accent">
+                DEV
+              </span>
+              <div class="flex-1 flex flex-col gap-1.5">
+                <div class="signal-line"><span class="signal-pulse"></span></div>
+                <div class="signal-line"><span class="signal-pulse"></span></div>
+                <div class="signal-line"><span class="signal-pulse"></span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Hero Bottom Row: Bio + Availability + CTA -->
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-8">
+          <p class="max-w-[480px] font-sans text-[16px] leading-[1.65] tracking-[-0.01em] text-text-muted">
+            A WordPress developer currently based in Lahore with 3.5+ years of experience building fast, scalable, and conversion-focused websites for businesses and brands.
+          </p>
+
+          <div class="flex flex-col items-start md:items-end gap-3">
+            <span class="inline-flex h-8 items-center rounded-[4px] border border-border-subtle bg-surface-card px-3.5 font-mono text-[11px] font-medium uppercase tracking-[0.12em] text-text-primary">
+              AVAILABLE TO WORK
+            </span>
+            <a href="/contact" class="btn-primary">INIT_CONV</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 02 / MY_EXPERTISE ==================== -->
+    <section id="expertise" class="section-pad">
+      <div class="container-site">
+        <div class="mb-10">
+          <span class="text-eyebrow text-text-muted block mb-2">02 /</span>
+          <h2 class="heading-section text-text-primary mb-5">MY_EXPERTISE</h2>
+          <div class="divider-subtle"></div>
+        </div>
+
+        <!-- 3 Stat Cards -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-14">
+          <div class="card-surface relative overflow-hidden p-8">
+            <div aria-hidden="true" class="bg-noise-overlay pointer-events-none absolute inset-0 opacity-[0.04]"></div>
+            <p class="relative z-10 font-display text-[48px] md:text-[64px] font-bold leading-none tracking-[-0.03em] text-text-primary mb-4">3+</p>
+            <p class="relative z-10 text-eyebrow text-text-muted">YEARS OF EXPERIENCE</p>
+          </div>
+          <div class="card-surface relative overflow-hidden p-8">
+            <div aria-hidden="true" class="bg-noise-overlay pointer-events-none absolute inset-0 opacity-[0.04]"></div>
+            <p class="relative z-10 font-display text-[48px] md:text-[64px] font-bold leading-none tracking-[-0.03em] text-text-primary mb-4">25+</p>
+            <p class="relative z-10 text-eyebrow text-text-muted">MAJOR PROJECTS</p>
+          </div>
+          <div class="card-surface relative overflow-hidden p-8">
+            <div aria-hidden="true" class="bg-noise-overlay pointer-events-none absolute inset-0 opacity-[0.04]"></div>
+            <p class="relative z-10 font-display text-[48px] md:text-[64px] font-bold leading-none tracking-[-0.03em] text-text-primary mb-4">100+</p>
+            <p class="relative z-10 text-eyebrow text-text-muted">SATISFIED CLIENTS</p>
+          </div>
+        </div>
+
+        <!-- Platform Marquee (Hidden on mobile <= 809px) -->
+        <div class="hidden md:block overflow-hidden border-y border-border-subtle py-6 select-none">
+          <div id="platform-marquee-track" class="flex w-max items-center font-display text-[28px] font-bold uppercase tracking-[-0.02em]">
+            <div class="flex items-center gap-8 pr-8">
+              <span class="text-border-subtle">WEBFLOW</span>
+              <span class="text-border-subtle">·</span>
+              <span class="text-text-primary">FRAMER</span>
+              <span class="text-border-subtle">·</span>
+              <span class="text-border-subtle">SHOPIFY</span>
+              <span class="text-border-subtle">·</span>
+              <span class="text-text-primary">WORDPRESS</span>
+              <span class="text-border-subtle">·</span>
+              <span class="text-border-subtle">WIX</span>
+              <span class="text-border-subtle">·</span>
+            </div>
+            <div class="flex items-center gap-8 pr-8" aria-hidden="true">
+              <span class="text-border-subtle">WEBFLOW</span>
+              <span class="text-border-subtle">·</span>
+              <span class="text-text-primary">FRAMER</span>
+              <span class="text-border-subtle">·</span>
+              <span class="text-border-subtle">SHOPIFY</span>
+              <span class="text-border-subtle">·</span>
+              <span class="text-text-primary">WORDPRESS</span>
+              <span class="text-border-subtle">·</span>
+              <span class="text-border-subtle">WIX</span>
+              <span class="text-border-subtle">·</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 03 / MY_SERVICES ==================== -->
+    <section id="services" class="section-pad">
+      <div class="container-site">
+        <div class="mb-12">
+          <span class="text-eyebrow text-text-muted block mb-2">03 /</span>
+          <h2 class="heading-section text-text-primary mb-5">MY_SERVICES</h2>
+          <div class="divider-subtle"></div>
+        </div>
+
+        <div class="flex flex-col gap-16 md:gap-20">
+          <!-- Service Row 1: Text Left, IDE Visual Right -->
+          <div class="grid grid-cols-1 md:grid-cols-2 items-center gap-8 md:gap-12">
+            <div>
+              <span class="text-eyebrow text-text-muted block mb-3">0041</span>
+              <h3 class="heading-card text-text-primary mb-4">FULL_STACK_WORDPRESS_DEV</h3>
+              <p class="font-sans text-[16px] leading-[1.65] tracking-[-0.01em] text-text-muted mb-6">
+                I build full-stack WordPress solutions — from custom themes and database structure to fast, scalable front-end experiences using PHP, WooCommerce, ACF, and Gutenberg.
+              </p>
+              <div class="flex items-center gap-4 font-mono text-[11px] uppercase tracking-[0.12em]">
+                <span class="font-bold text-accent">• ACTIVE</span>
+                <span class="text-text-muted">3Y 5MO</span>
+              </div>
+            </div>
+
+            <!-- Static IDE Window Visual -->
+            <div class="card-surface overflow-hidden">
+              <div class="flex items-center justify-between border-b border-border-subtle px-4 py-2.5 font-mono text-[11px] text-text-muted">
+                <div class="flex items-center gap-3">
+                  <span>←</span>
+                  <span>→</span>
+                </div>
+                <div class="flex items-center gap-3">
+                  <span>−</span>
+                  <span>×</span>
+                </div>
+              </div>
+              <div class="flex min-h-[220px]">
+                <div class="flex w-10 flex-col items-center gap-4 border-r border-border-subtle py-4 font-mono text-[11px] text-text-muted">
+                  <span>{}</span>
+                  <span>◫</span>
+                  <span>⚙</span>
+                </div>
+                <div class="flex-1 h-[220px] overflow-hidden p-4">
+                  <div id="ide-code-track" class="flex flex-col">
+                    <pre class="font-mono text-[12px] leading-[1.6] text-text-muted pb-4"><code><span class="text-accent">const</span> app = {
+  frontend: <span class="text-accent">"React"</span>,
+  backend: <span class="text-accent">"Node.js"</span>,
+  database: <span class="text-accent">"PostgreSQL"</span>
+};
+
+<span class="text-accent">async function</span> <span class="text-text-primary">buildProduct</span>() {
+  <span class="text-accent">return</span> deploy(app);
+}</code></pre>
+                    <pre aria-hidden="true" class="font-mono text-[12px] leading-[1.6] text-text-muted pb-4"><code><span class="text-accent">const</span> app = {
+  frontend: <span class="text-accent">"React"</span>,
+  backend: <span class="text-accent">"Node.js"</span>,
+  database: <span class="text-accent">"PostgreSQL"</span>
+};
+
+<span class="text-accent">async function</span> <span class="text-text-primary">buildProduct</span>() {
+  <span class="text-accent">return</span> deploy(app);
+}</code></pre>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Service Row 2: Visual Left (desktop) / Text Top (mobile), REST API DEVELOPMENT -->
+          <div class="grid grid-cols-1 md:grid-cols-2 items-center gap-8 md:gap-12">
+            <div class="order-2 md:order-1 card-surface relative overflow-hidden flex min-h-[240px] items-center justify-center p-8">
+              <div aria-hidden="true" class="bg-noise-overlay pointer-events-none absolute inset-0 opacity-[0.04]"></div>
+              <div class="relative z-10 flex w-full items-center gap-4">
+                <div class="flex-1 flex flex-col gap-2">
+                  <div class="signal-line"><span class="signal-pulse"></span></div>
+                  <div class="signal-line"><span class="signal-pulse"></span></div>
+                  <div class="signal-line"><span class="signal-pulse"></span></div>
+                </div>
+                <span class="inline-flex h-12 w-16 items-center justify-center rounded border border-border-subtle bg-bg-primary font-mono text-[12px] font-bold tracking-[0.12em] text-accent">
+                  API
+                </span>
+                <div class="flex-1 flex flex-col gap-2">
+                  <div class="signal-line"><span class="signal-pulse"></span></div>
+                  <div class="signal-line"><span class="signal-pulse"></span></div>
+                  <div class="signal-line"><span class="signal-pulse"></span></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="order-1 md:order-2">
+              <span class="text-eyebrow text-text-muted block mb-3">0041</span>
+              <h3 class="heading-card text-text-primary mb-4">REST API DEVELOPMENT</h3>
+              <p class="font-sans text-[16px] leading-[1.65] tracking-[-0.01em] text-text-muted mb-6">
+                I create custom REST APIs in WordPress for secure, scalable data exchange and seamless integration with front-end applications and third-party services.
+              </p>
+              <div class="flex items-center gap-4 font-mono text-[11px] uppercase tracking-[0.12em]">
+                <span class="font-bold text-accent">• ACTIVE</span>
+                <span class="text-text-muted">3Y 5MO</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Service Row 3: Text Left, Radar + Pill Marquee Right -->
+          <div class="grid grid-cols-1 md:grid-cols-2 items-center gap-8 md:gap-12">
+            <div>
+              <span class="text-eyebrow text-text-muted block mb-3">0041</span>
+              <h3 class="heading-card text-text-primary mb-4">SITE_OPTIMIZATION</h3>
+              <p class="font-sans text-[16px] leading-[1.65] tracking-[-0.01em] text-text-muted mb-6">
+                I optimize WordPress sites for speed, performance, and Core Web Vitals through caching, asset optimization, database tuning, and efficient code practices.
+              </p>
+              <div class="flex items-center gap-4 font-mono text-[11px] uppercase tracking-[0.12em]">
+                <span class="font-bold text-accent">• ACTIVE</span>
+                <span class="text-text-muted">3Y 5MO</span>
+              </div>
+            </div>
+
+            <!-- Static Radar + Vertical Pills Card -->
+            <div class="card-surface relative overflow-hidden grid grid-cols-1 sm:grid-cols-2 items-center gap-6 p-6 min-h-[240px]">
+              <div aria-hidden="true" class="bg-noise-overlay pointer-events-none absolute inset-0 opacity-[0.04]"></div>
+              <div class="relative z-10 flex items-center justify-center">
+                <svg viewBox="0 0 120 120" class="h-32 w-32" aria-hidden="true">
+                  <circle cx="60" cy="60" r="52" fill="none" stroke="#242424" stroke-width="1" />
+                  <circle cx="60" cy="60" r="34" fill="none" stroke="#242424" stroke-width="1" />
+                  <circle cx="60" cy="60" r="16" fill="none" stroke="#242424" stroke-width="1" />
+                  <g id="radar-sweep">
+                    <path d="M60 60 L60 8 A52 52 0 0 1 105 34 Z" fill="#c8ff00" fill-opacity="0.25" />
+                    <line x1="60" y1="60" x2="105" y2="34" stroke="#c8ff00" stroke-width="2" />
+                  </g>
+                  <circle cx="60" cy="60" r="4" fill="#c8ff00" />
+                </svg>
+              </div>
+              <div class="relative z-10 h-[200px] overflow-hidden">
+                <div id="optimization-marquee-track" class="flex flex-col">
+                  <div class="flex flex-col gap-2.5 pb-2.5">
+                    <div class="flex items-center gap-2.5 rounded-full border border-border-subtle bg-bg-primary px-3.5 py-2">
+                      <img src="/assets/icons/optimization-pill-icon.svg" alt="" class="h-4 w-4 rounded-sm" />
+                      <span class="font-mono text-[10px] font-medium uppercase tracking-[0.1em] text-text-primary">CORE WEB VITALS</span>
+                    </div>
+                    <div class="flex items-center gap-2.5 rounded-full border border-border-subtle bg-bg-primary px-3.5 py-2">
+                      <img src="/assets/icons/optimization-pill-icon.svg" alt="" class="h-4 w-4 rounded-sm" />
+                      <span class="font-mono text-[10px] font-medium uppercase tracking-[0.1em] text-text-primary">IMAGE OPTIMIZATION</span>
+                    </div>
+                    <div class="flex items-center gap-2.5 rounded-full border border-border-subtle bg-bg-primary px-3.5 py-2">
+                      <img src="/assets/icons/optimization-pill-icon.svg" alt="" class="h-4 w-4 rounded-sm" />
+                      <span class="font-mono text-[10px] font-medium uppercase tracking-[0.1em] text-text-primary">CACHING SETUP</span>
+                    </div>
+                    <div class="flex items-center gap-2.5 rounded-full border border-border-subtle bg-bg-primary px-3.5 py-2">
+                      <img src="/assets/icons/optimization-pill-icon.svg" alt="" class="h-4 w-4 rounded-sm" />
+                      <span class="font-mono text-[10px] font-medium uppercase tracking-[0.1em] text-text-primary">ASSET MINIFICATION</span>
+                    </div>
+                    <div class="flex items-center gap-2.5 rounded-full border border-border-subtle bg-bg-primary px-3.5 py-2">
+                      <img src="/assets/icons/optimization-pill-icon.svg" alt="" class="h-4 w-4 rounded-sm" />
+                      <span class="font-mono text-[10px] font-medium uppercase tracking-[0.1em] text-text-primary">DATABASE CLEANUP</span>
+                    </div>
+                  </div>
+                  <div aria-hidden="true" class="flex flex-col gap-2.5 pb-2.5">
+                    <div class="flex items-center gap-2.5 rounded-full border border-border-subtle bg-bg-primary px-3.5 py-2">
+                      <img src="/assets/icons/optimization-pill-icon.svg" alt="" class="h-4 w-4 rounded-sm" />
+                      <span class="font-mono text-[10px] font-medium uppercase tracking-[0.1em] text-text-primary">CORE WEB VITALS</span>
+                    </div>
+                    <div class="flex items-center gap-2.5 rounded-full border border-border-subtle bg-bg-primary px-3.5 py-2">
+                      <img src="/assets/icons/optimization-pill-icon.svg" alt="" class="h-4 w-4 rounded-sm" />
+                      <span class="font-mono text-[10px] font-medium uppercase tracking-[0.1em] text-text-primary">IMAGE OPTIMIZATION</span>
+                    </div>
+                    <div class="flex items-center gap-2.5 rounded-full border border-border-subtle bg-bg-primary px-3.5 py-2">
+                      <img src="/assets/icons/optimization-pill-icon.svg" alt="" class="h-4 w-4 rounded-sm" />
+                      <span class="font-mono text-[10px] font-medium uppercase tracking-[0.1em] text-text-primary">CACHING SETUP</span>
+                    </div>
+                    <div class="flex items-center gap-2.5 rounded-full border border-border-subtle bg-bg-primary px-3.5 py-2">
+                      <img src="/assets/icons/optimization-pill-icon.svg" alt="" class="h-4 w-4 rounded-sm" />
+                      <span class="font-mono text-[10px] font-medium uppercase tracking-[0.1em] text-text-primary">ASSET MINIFICATION</span>
+                    </div>
+                    <div class="flex items-center gap-2.5 rounded-full border border-border-subtle bg-bg-primary px-3.5 py-2">
+                      <img src="/assets/icons/optimization-pill-icon.svg" alt="" class="h-4 w-4 rounded-sm" />
+                      <span class="font-mono text-[10px] font-medium uppercase tracking-[0.1em] text-text-primary">DATABASE CLEANUP</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 04 / MY WORK ==================== -->
+    <section id="work" class="section-pad">
+      <div class="container-site">
+        <div class="mb-12">
+          <span class="text-eyebrow text-text-muted block mb-2">04 /</span>
+          <h2 class="heading-section text-text-primary mb-5">MY WORK</h2>
+          <div class="divider-accent"></div>
+        </div>
+
+        <div class="flex flex-col gap-12">
+          <!-- Project 1: Grayers Graphics -->
+          <a href="/projects/grayers-graphics" class="group flex flex-col gap-5">
+            <div class="w-full overflow-hidden rounded-lg border border-border-subtle bg-surface-card">
+              <img
+                src="/assets/images/projects/grayers-graphics.jpg"
+                alt="Grayers Graphics"
+                class="w-full aspect-[16/7] md:h-[420px] object-cover object-center transition-transform duration-300 group-hover:scale-[1.015]"
+                loading="lazy"
+              />
+            </div>
+            <div class="flex flex-col gap-1">
+              <span class="text-eyebrow text-text-muted">WORDPRESS · WOOCOMMERCE</span>
+              <h3 class="heading-card text-accent">GRAYERS GRAPHICS</h3>
+              <span class="font-mono text-[12px] text-text-muted">grayers-graphics</span>
+            </div>
+          </a>
+
+          <!-- Project 2: CalmerCeuticals -->
+          <a href="/projects/calmerceuticals" class="group flex flex-col gap-5">
+            <div class="w-full overflow-hidden rounded-lg border border-border-subtle bg-surface-card">
+              <img
+                src="/assets/images/projects/calmerceuticals.jpg"
+                alt="CalmerCeuticals"
+                class="w-full aspect-[16/7] md:h-[420px] object-cover object-center transition-transform duration-300 group-hover:scale-[1.015]"
+                loading="lazy"
+              />
+            </div>
+            <div class="flex flex-col gap-1">
+              <span class="text-eyebrow text-text-muted">SHOPIFY · E-COMMERCE</span>
+              <h3 class="heading-card text-text-primary group-hover:text-accent transition-colors">CALMERCEUTICALS</h3>
+              <span class="font-mono text-[12px] text-text-muted">calmerceuticals</span>
+            </div>
+          </a>
+
+          <!-- Project 3: VELORÉ -->
+          <a href="/projects/velore" class="group flex flex-col gap-5">
+            <div class="w-full overflow-hidden rounded-lg border border-border-subtle bg-surface-card">
+              <img
+                src="/assets/images/projects/velore.jpg"
+                alt="VELORÉ"
+                class="w-full aspect-[16/7] md:h-[420px] object-cover object-center transition-transform duration-300 group-hover:scale-[1.015]"
+                loading="lazy"
+              />
+            </div>
+            <div class="flex flex-col gap-1">
+              <span class="text-eyebrow text-text-muted">THREE.JS · GSAP · LENIS</span>
+              <h3 class="heading-card text-text-primary group-hover:text-accent transition-colors">VELORÉ</h3>
+              <span class="font-mono text-[12px] text-text-muted">velore</span>
+            </div>
+          </a>
+
+          <!-- Project 4: EGGLO -->
+          <a href="/projects/egglo" class="group flex flex-col gap-5">
+            <div class="w-full overflow-hidden rounded-lg border border-border-subtle bg-surface-card">
+              <img
+                src="/assets/images/projects/egglo.jpg"
+                alt="EGGLO"
+                class="w-full aspect-[16/7] md:h-[420px] object-cover object-center transition-transform duration-300 group-hover:scale-[1.015]"
+                loading="lazy"
+              />
+            </div>
+            <div class="flex flex-col gap-1">
+              <span class="text-eyebrow text-text-muted">REACT · VITE · VERCEL</span>
+              <h3 class="heading-card text-text-primary group-hover:text-accent transition-colors">EGGLO</h3>
+              <span class="font-mono text-[12px] text-text-muted">egglo</span>
+            </div>
+          </a>
+
+          <!-- Project 5: FORMA Coffee -->
+          <a href="/projects/forma-coffee" class="group flex flex-col gap-5">
+            <div class="w-full overflow-hidden rounded-lg border border-border-subtle bg-surface-card">
+              <img
+                src="/assets/images/projects/forma-coffee.jpg"
+                alt="FORMA Coffee"
+                class="w-full aspect-[16/7] md:h-[420px] object-cover object-center transition-transform duration-300 group-hover:scale-[1.015]"
+                loading="lazy"
+              />
+            </div>
+            <div class="flex flex-col gap-1">
+              <span class="text-eyebrow text-text-muted">THREE.JS · GSAP · VERCEL</span>
+              <h3 class="heading-card text-text-primary group-hover:text-accent transition-colors">FORMA COFFEE</h3>
+              <span class="font-mono text-[12px] text-text-muted">forma-coffee</span>
+            </div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TESTIMONIAL ==================== -->
+    <section id="testimonial" class="section-pad">
+      <div class="container-site">
+        <div class="card-surface relative overflow-hidden px-6 py-12 md:px-14 md:py-16 text-center">
+          <div aria-hidden="true" class="bg-noise-overlay pointer-events-none absolute inset-0 opacity-[0.04]"></div>
+          <div class="relative z-10 mx-auto max-w-[920px] flex flex-col items-center">
+            <blockquote class="heading-section text-text-primary mb-8">
+              “DELIVERED A FAST, STABLE WORDPRESS SITE WITH CLEAN CUSTOM FEATURES AND SMOOTH WOOCOMMERCE INTEGRATION. GREAT COMMUNICATION AND STRONG ATTENTION TO PERFORMANCE THROUGHOUT.”
+            </blockquote>
+            <div class="h-0.5 w-8 bg-accent mb-5"></div>
+            <cite class="not-italic text-eyebrow text-text-muted">SARAH CHEN — CTO, NEXUS LABS</cite>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 04 / MY EXPERIENCE ==================== -->
+    <section id="experience" class="section-pad">
+      <div class="container-site">
+        <div class="mb-12">
+          <span class="text-eyebrow text-text-muted block mb-2">04 /</span>
+          <h2 class="heading-section text-accent mb-5">MY EXPERIENCE</h2>
+          <div class="divider-accent"></div>
+        </div>
+
+        <div class="flex flex-col divide-y divide-border-subtle">
+          <!-- Experience 1 -->
+          <div class="grid grid-cols-1 md:grid-cols-12 gap-4 md:gap-8 py-8 first:pt-0">
+            <div class="md:col-span-4">
+              <span class="text-eyebrow text-text-muted">2026-PRESENT</span>
+            </div>
+            <div class="md:col-span-8 flex flex-col gap-3">
+              <h3 class="heading-card text-text-primary">SENIOR_WORDPRESS_DEV</h3>
+              <p class="text-eyebrow text-accent">GMS DIGITALS PVT LTD</p>
+              <p class="font-sans text-[16px] leading-[1.65] tracking-[-0.01em] text-text-muted">
+                Currently leading WordPress projects, creating custom, high-performance websites tailored to client needs.
+              </p>
+              <div class="flex flex-wrap gap-2 pt-2">
+                <span class="tag-pill">ACF</span>
+                <span class="tag-pill">GUTENBERG</span>
+                <span class="tag-pill">REST API</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Experience 2 -->
+          <div class="grid grid-cols-1 md:grid-cols-12 gap-4 md:gap-8 py-8">
+            <div class="md:col-span-4">
+              <span class="text-eyebrow text-text-muted">2023-2026</span>
+            </div>
+            <div class="md:col-span-8 flex flex-col gap-3">
+              <h3 class="heading-card text-text-primary">WORDPRESS_DEV</h3>
+              <p class="text-eyebrow text-accent">PEBI TECHNOLOGIES PVT LTD</p>
+              <p class="font-sans text-[16px] leading-[1.65] tracking-[-0.01em] text-text-muted">
+                Built and maintained responsive WordPress sites focused on performance and scalability.
+              </p>
+              <div class="flex flex-wrap gap-2 pt-2">
+                <span class="tag-pill">THEME DEV</span>
+                <span class="tag-pill">PLUGIN DEV</span>
+                <span class="tag-pill">WOOCOMMERCE</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Experience 3 -->
+          <div class="grid grid-cols-1 md:grid-cols-12 gap-4 md:gap-8 py-8 last:pb-0">
+            <div class="md:col-span-4">
+              <span class="text-eyebrow text-text-muted">2022 — 2023</span>
+            </div>
+            <div class="md:col-span-8 flex flex-col gap-3">
+              <h3 class="heading-card text-text-primary">SHOPIFY_DEV</h3>
+              <p class="text-eyebrow text-accent">BLINIX SOLUTIONS PVT LTD</p>
+              <p class="font-sans text-[16px] leading-[1.65] tracking-[-0.01em] text-text-muted">
+                Designed, customized, and maintained Shopify storefronts for diverse e-commerce clients.
+              </p>
+              <div class="flex flex-wrap gap-2 pt-2">
+                <span class="tag-pill">THEME DEV</span>
+                <span class="tag-pill">LIQUID</span>
+                <span class="tag-pill">SHOPIFY CLI</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer"></div>
+</body>
+</html>

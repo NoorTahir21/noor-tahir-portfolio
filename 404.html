@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>404 — Page Not Found | Noor Tahir Portfolio</title>
+  <meta name="description" content="The requested page could not be found on Noor Tahir's portfolio." />
+  <meta name="robots" content="noindex" />
+  <link rel="icon" type="image/svg+xml" href="/assets/icons/favicon.svg" />
+  <link rel="stylesheet" href="/dist/output.css" />
+  <script defer src="/dist/vendor/gsap.min.js"></script>
+  <script defer src="/dist/vendor/ScrollTrigger.min.js"></script>
+  <script type="module" src="/src/js/main.js"></script>
+</head>
+<body data-page="404" class="bg-bg-primary text-text-primary min-h-screen">
+  <div id="site-header"></div>
+
+  <main class="pt-[58px] md:pt-[68px]">
+    <section class="section-pad">
+      <div class="container-site flex flex-col items-start gap-6 py-12">
+        <span class="text-eyebrow text-accent">ERR // 404</span>
+        <h1 class="heading-display font-display-features text-[51px] md:text-[120px] text-text-primary">
+          PAGE NOT <span class="text-accent">FOUND_</span>
+        </h1>
+        <p class="max-w-[520px] font-sans text-[16px] leading-[1.65] text-text-muted">
+          The route you requested does not exist or has been moved. Return to the homepage or browse all projects.
+        </p>
+        <div class="flex flex-wrap items-center gap-4 pt-2">
+          <a href="/" class="btn-primary">BACK TO HOME</a>
+          <a href="/projects" class="tag-pill hover:border-accent hover:text-accent transition-colors">VIEW PROJECTS</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer"></div>
+</body>
+</html>
