@@ -152,12 +152,20 @@ export function initAnimations() {
           });
         }
 
-        // 7. 04 / MY WORK: Scroll-controlled 3D curved project filmstrip
+        // 7. 04 / MY WORK: Scroll-controlled 3D curved wavy project filmstrip (Canvas)
         const workPinWrap = document.getElementById("work-pin-wrap");
         const workStage = document.getElementById("work-carousel-stage");
+        const workCanvas = document.getElementById("work-filmstrip-canvas");
         const workCards = gsap.utils.toArray("[data-work-card]");
 
-        if (workPinWrap && workStage && workCards.length > 0 && typeof window.ScrollTrigger !== "undefined") {
+        if (
+          workPinWrap &&
+          workStage &&
+          workCanvas &&
+          workCards.length > 0 &&
+          typeof window.ScrollTrigger !== "undefined"
+        ) {
+          const ctx = workCanvas.getContext("2d");
           const activeTech = document.getElementById("work-active-tech");
           const activeTitle = document.getElementById("work-active-title");
           const activeSlug = document.getElementById("work-active-slug");
@@ -166,56 +174,78 @@ export function initAnimations() {
           const workTicks = gsap.utils.toArray("[data-work-tick]");
 
           let lastActiveIdx = -1;
+          let currentProgress = 0;
+
+          workStage.classList.add("is-canvas-active");
+
+          // Preload project images from existing DOM <img> elements
+          const slides = workCards.map((card) => {
+            const domImg = card.querySelector("img");
+            const img = new Image();
+            img.src = domImg ? domImg.src : "";
+            return {
+              card,
+              img,
+              href: card.getAttribute("href") || "#",
+              title: card.dataset.title || "",
+              tech: card.dataset.tech || "",
+              slug: card.dataset.slug || "",
+            };
+          });
 
           const getParams = () => {
             const vw = window.innerWidth;
-            const stageW = workStage.clientWidth || vw;
             if (vw >= 1024) {
               return {
-                spacingX: Math.min(stageW * 0.43, 560),
-                depthZ: 240,
-                maxAngle: 32,
-                scaleStep: 0.16,
-                maxBlur: 6,
-                scrollPerCard: 520,
+                cardAngleWidth: 0.56,
+                stepAngle: 0.64,
+                radiusFactor: 0.56,
+                scrollPerCard: 540,
+                maxBlur: 6.5,
               };
             }
             if (vw >= 768) {
               return {
-                spacingX: stageW * 0.62,
-                depthZ: 160,
-                maxAngle: 26,
-                scaleStep: 0.18,
-                maxBlur: 4,
+                cardAngleWidth: 0.72,
+                stepAngle: 0.80,
+                radiusFactor: 0.54,
                 scrollPerCard: 440,
+                maxBlur: 4.5,
               };
             }
             return {
-              spacingX: stageW * 0.78,
-              depthZ: 110,
-              maxAngle: 20,
-              scaleStep: 0.18,
-              maxBlur: 2.5,
+              cardAngleWidth: 0.86,
+              stepAngle: 0.94,
+              radiusFactor: 0.52,
               scrollPerCard: 360,
+              maxBlur: 3,
             };
+          };
+
+          const resizeCanvas = () => {
+            const dpr = Math.min(window.devicePixelRatio || 1, 2);
+            const w = workStage.clientWidth || window.innerWidth;
+            const h = workStage.clientHeight || 420;
+            workCanvas.width = Math.round(w * dpr);
+            workCanvas.height = Math.round(h * dpr);
+            ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
           };
 
           const updateMeta = (idx) => {
             if (idx === lastActiveIdx) return;
             lastActiveIdx = idx;
-            const card = workCards[idx];
-            if (!card) return;
+            const slide = slides[idx];
+            if (!slide) return;
 
-            const href = card.getAttribute("href") || "#";
-            if (activeTech) activeTech.textContent = card.dataset.tech || "";
+            if (activeTech) activeTech.textContent = slide.tech;
             if (activeTitle) {
-              activeTitle.textContent = card.dataset.title || "";
-              activeTitle.setAttribute("href", href);
+              activeTitle.textContent = slide.title;
+              activeTitle.setAttribute("href", slide.href);
             }
-            if (activeSlug) activeSlug.textContent = card.dataset.slug || "";
-            if (activeLink) activeLink.setAttribute("href", href);
+            if (activeSlug) activeSlug.textContent = slide.slug;
+            if (activeLink) activeLink.setAttribute("href", slide.href);
             if (activeCounter) {
-              activeCounter.textContent = `${String(idx + 1).padStart(2, "0")} / ${String(workCards.length).padStart(2, "0")}`;
+              activeCounter.textContent = `${String(idx + 1).padStart(2, "0")} / ${String(slides.length).padStart(2, "0")}`;
             }
 
             workTicks.forEach((tick, tIdx) => {
@@ -229,57 +259,123 @@ export function initAnimations() {
             });
           };
 
-          const updateCarousel = (progressVal) => {
+          const renderFilmstrip = (progressVal) => {
+            currentProgress = Math.max(0, Math.min(slides.length - 1, progressVal));
+            const stageW = workStage.clientWidth || window.innerWidth;
+            const stageH = workStage.clientHeight || 420;
+            const centerX = stageW / 2;
+            const centerY = stageH / 2;
             const p = getParams();
-            const clamped = Math.max(0, Math.min(workCards.length - 1, progressVal));
-            const activeIdx = Math.round(clamped);
+            const radiusX = stageW * p.radiusFactor;
+            const centerCardW = radiusX * p.cardAngleWidth;
+            const baseCardH = Math.min(stageH * 0.82, centerCardW / 2.1);
+            const numSlices = 140;
 
-            workCards.forEach((card, i) => {
-              const d = i - clamped;
-              const absD = Math.abs(d);
+            ctx.clearRect(0, 0, stageW, stageH);
 
-              // Curved cylindrical arc along X, Z, and Y-rotation
-              const x = d * p.spacingX * (1 - 0.08 * Math.min(absD, 2.5));
-              const z = -Math.pow(absD, 1.35) * p.depthZ;
-              const rotationY = Math.max(-52, Math.min(52, -d * p.maxAngle));
-              const scale = Math.max(0.54, 1 - absD * p.scaleStep);
-              const opacity = Math.max(0.12, 1 - absD * 0.28);
-              const blur = Math.min(p.maxBlur, absD * (p.maxBlur / 2.4));
-              const zIndex = Math.round(50 - absD * 10);
+            // Sort slides back-to-front by distance from active center
+            const order = slides
+              .map((s, i) => ({ s, i, dist: Math.abs(i - currentProgress) }))
+              .sort((a, b) => b.dist - a.dist);
 
-              card.classList.toggle("is-active", absD < 0.45);
+            order.forEach(({ s, i, dist }) => {
+              if (!s.img.complete || s.img.naturalWidth === 0) return;
 
-              gsap.set(card, {
-                xPercent: -50,
-                yPercent: -50,
-                x,
-                z,
-                rotationY,
-                scale,
-                opacity,
-                zIndex,
-                filter: blur > 0.1 ? `blur(${blur.toFixed(2)}px)` : "none",
-              });
+              const thetaCenter = (i - currentProgress) * p.stepAngle;
+              if (Math.abs(thetaCenter) > 1.75) return;
+
+              const blurPx = Math.min(p.maxBlur, dist * (p.maxBlur / 2.2));
+              const alpha = Math.max(0.14, 1 - Math.pow(Math.min(1, Math.abs(thetaCenter) / 1.55), 2.1) * 0.85);
+
+              ctx.save();
+              ctx.globalAlpha = alpha;
+              if (blurPx > 0.25) {
+                ctx.filter = `blur(${blurPx.toFixed(1)}px)`;
+              }
+
+              const srcW = s.img.naturalWidth;
+              const srcH = s.img.naturalHeight;
+
+              for (let k = 0; k < numSlices; k++) {
+                const t = k / (numSlices - 1) - 0.5;
+                const theta = thetaCenter + t * p.cardAngleWidth;
+                if (Math.abs(theta) > 1.52) continue;
+
+                const cosT = Math.max(0, Math.cos(theta));
+                const screenX = centerX + Math.sin(theta) * radiusX;
+                const sliceW = Math.max(1.5, cosT * (p.cardAngleWidth / numSlices) * radiusX + 2.0);
+
+                // Keep active center flat & rectangular; smoothly curve outer side cards into a wavy ribbon
+                const absTheta = Math.abs(theta);
+                const sideBlend = Math.max(0, (absTheta - 0.22) / 1.25);
+                const curvedH = baseCardH * (1 - 0.72 * Math.pow(sideBlend, 1.35));
+                const waveOffset = Math.sin(theta * 2.2) * (stageH * 0.032) * Math.min(1, sideBlend * 1.6);
+                const topY = centerY - curvedH / 2 + waveOffset;
+
+                const sx = (k / numSlices) * srcW;
+                const sw = srcW / numSlices;
+
+                ctx.drawImage(
+                  s.img,
+                  sx,
+                  0,
+                  sw,
+                  srcH,
+                  screenX - sliceW / 2,
+                  topY,
+                  sliceW,
+                  curvedH
+                );
+
+                // Subtle top & bottom border highlight on the curved ribbon
+                ctx.fillStyle = dist < 0.35 ? "rgba(200, 255, 0, 0.5)" : "rgba(36, 36, 36, 0.9)";
+                ctx.fillRect(screenX - sliceW / 2, topY, sliceW, 1.2);
+                ctx.fillRect(screenX - sliceW / 2, topY + curvedH - 1.2, sliceW, 1.2);
+              }
+
+              ctx.restore();
             });
 
-            updateMeta(activeIdx);
+            // Side edge vignette fading smoothly into #0a0a0a
+            const vigW = Math.min(140, stageW * 0.14);
+            const leftGrad = ctx.createLinearGradient(0, 0, vigW, 0);
+            leftGrad.addColorStop(0, "#0a0a0a");
+            leftGrad.addColorStop(1, "rgba(10, 10, 10, 0)");
+            ctx.fillStyle = leftGrad;
+            ctx.fillRect(0, 0, vigW, stageH);
+
+            const rightGrad = ctx.createLinearGradient(stageW - vigW, 0, stageW, 0);
+            rightGrad.addColorStop(0, "rgba(10, 10, 10, 0)");
+            rightGrad.addColorStop(1, "#0a0a0a");
+            ctx.fillStyle = rightGrad;
+            ctx.fillRect(stageW - vigW, 0, vigW, stageH);
+
+            updateMeta(Math.round(currentProgress));
           };
 
-          updateCarousel(0);
+          resizeCanvas();
+          renderFilmstrip(0);
+
+          slides.forEach((s) => {
+            if (!s.img.complete) {
+              s.img.addEventListener("load", () => renderFilmstrip(currentProgress), { once: true });
+            }
+          });
 
           const workST = window.ScrollTrigger.create({
             trigger: workPinWrap,
             start: "top top",
-            end: () => `+=${(workCards.length - 1) * getParams().scrollPerCard}`,
+            end: () => `+=${(slides.length - 1) * getParams().scrollPerCard}`,
             pin: true,
             scrub: 0.85,
             anticipatePin: 1,
             invalidateOnRefresh: true,
             onUpdate: (self) => {
-              updateCarousel(self.progress * (workCards.length - 1));
+              renderFilmstrip(self.progress * (slides.length - 1));
             },
             onRefresh: (self) => {
-              updateCarousel(self.progress * (workCards.length - 1));
+              resizeCanvas();
+              renderFilmstrip(self.progress * (slides.length - 1));
             },
           });
 
@@ -287,9 +383,28 @@ export function initAnimations() {
             tick.addEventListener("click", () => {
               const targetY =
                 workST.start +
-                (idx / (workCards.length - 1)) * (workST.end - workST.start);
+                (idx / (slides.length - 1)) * (workST.end - workST.start);
               window.scrollTo({ top: targetY, behavior: "smooth" });
             });
+          });
+
+          // Click center card to open detail page, or side area to scroll toward prev/next
+          workCanvas.addEventListener("click", (e) => {
+            const rect = workCanvas.getBoundingClientRect();
+            const relX = (e.clientX - rect.left) / rect.width - 0.5;
+            const activeIdx = Math.round(currentProgress);
+            if (Math.abs(relX) < 0.24) {
+              const target = slides[activeIdx];
+              if (target && target.href) {
+                window.location.href = target.href;
+              }
+            } else {
+              const nextIdx = Math.max(0, Math.min(slides.length - 1, activeIdx + (relX > 0 ? 1 : -1)));
+              const targetY =
+                workST.start +
+                (nextIdx / (slides.length - 1)) * (workST.end - workST.start);
+              window.scrollTo({ top: targetY, behavior: "smooth" });
+            }
           });
         }
       });

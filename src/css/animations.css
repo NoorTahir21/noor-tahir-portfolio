@@ -1,50 +1,33 @@
-/* Motion, 3D Curved Project Carousel & Reduced-Motion styles */
+/* Motion, 3D Curved Wavy Project Filmstrip & Reduced-Motion styles */
 
 .work-carousel-stage {
-  height: 240px;
-  perspective: 720px;
-  transform-style: preserve-3d;
+  height: 260px;
 }
 
-.work-carousel-card {
+.work-carousel-stage.is-canvas-active .work-carousel-card {
   position: absolute;
-  top: 50%;
-  left: 50%;
-  width: min(82vw, 340px);
-  aspect-ratio: 16 / 7.4;
-  border-radius: 8px;
-  border: 1px solid #242424;
-  background-color: #111111;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  pointer-events: none;
   overflow: hidden;
-  transform-style: preserve-3d;
-  will-change: transform, opacity, filter;
-  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
-  transition: border-color 0.25s ease;
 }
 
-.work-carousel-card.is-active {
-  border-color: rgba(200, 255, 0, 0.55);
+.work-filmstrip-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
 }
 
 @media (min-width: 768px) {
   .work-carousel-stage {
-    height: 360px;
-    perspective: 980px;
-  }
-
-  .work-carousel-card {
-    width: min(68vw, 580px);
+    height: 320px;
   }
 }
 
 @media (min-width: 1024px) {
   .work-carousel-stage {
-    height: 440px;
-    perspective: 1250px;
-  }
-
-  .work-carousel-card {
-    width: min(52vw, 760px);
+    height: 380px;
   }
 }
 
@@ -58,9 +41,12 @@
     display: none;
   }
 
+  .work-filmstrip-canvas {
+    display: none !important;
+  }
+
   .work-carousel-stage {
     height: auto;
-    perspective: none;
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -69,13 +55,15 @@
   }
 
   .work-carousel-card {
-    position: relative;
-    top: auto;
-    left: auto;
-    width: 100%;
+    position: relative !important;
+    width: 100% !important;
     max-width: 960px;
-    transform: none !important;
-    filter: none !important;
+    aspect-ratio: 16 / 7.4;
+    border-radius: 8px;
+    border: 1px solid #242424;
+    background-color: #111111;
+    overflow: hidden;
     opacity: 1 !important;
+    pointer-events: auto !important;
   }
 }
