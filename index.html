@@ -340,98 +340,121 @@
 
     <!-- ==================== 04 / MY WORK ==================== -->
     <section id="work" class="section-pad">
-      <div class="container-site">
-        <div class="mb-12">
-          <span class="text-eyebrow text-text-muted block mb-2">04 /</span>
-          <h2 class="heading-section text-text-primary mb-5">MY WORK</h2>
-          <div class="divider-accent"></div>
+      <div id="work-pin-wrap" class="min-h-screen flex flex-col justify-center py-8 md:py-12">
+        <div class="container-site">
+          <div class="mb-6 md:mb-8">
+            <span class="text-eyebrow text-text-muted block mb-2">04 /</span>
+            <h2 class="heading-section text-text-primary mb-4">MY WORK</h2>
+            <div class="divider-accent"></div>
+          </div>
         </div>
 
-        <div class="flex flex-col gap-12">
-          <!-- Project 1: Grayers Graphics -->
-          <a href="/projects/grayers-graphics" class="group flex flex-col gap-5">
-            <div class="w-full overflow-hidden rounded-lg border border-border-subtle bg-surface-card">
-              <img
-                src="/assets/images/projects/grayers-graphics.jpg"
-                alt="Grayers Graphics"
-                class="w-full aspect-[16/7] md:h-[420px] object-cover object-center transition-transform duration-300 group-hover:scale-[1.015]"
-                loading="lazy"
-              />
-            </div>
-            <div class="flex flex-col gap-1">
-              <span class="text-eyebrow text-text-muted">WORDPRESS · WOOCOMMERCE</span>
-              <h3 class="heading-card text-accent">GRAYERS GRAPHICS</h3>
-              <span class="font-mono text-[12px] text-text-muted">grayers-graphics</span>
-            </div>
+        <!-- 3D Curved Carousel Stage -->
+        <div id="work-carousel-stage" class="work-carousel-stage relative w-full overflow-hidden my-4 md:my-6">
+          <a
+            href="/projects/grayers-graphics"
+            class="work-carousel-card group"
+            data-work-card
+            data-index="0"
+            data-title="GRAYERS GRAPHICS"
+            data-tech="WORDPRESS · WOOCOMMERCE"
+            data-slug="grayers-graphics"
+          >
+            <img
+              src="/assets/images/projects/grayers-graphics.jpg"
+              alt="Grayers Graphics"
+              class="h-full w-full object-cover object-center"
+            />
           </a>
 
-          <!-- Project 2: CalmerCeuticals -->
-          <a href="/projects/calmerceuticals" class="group flex flex-col gap-5">
-            <div class="w-full overflow-hidden rounded-lg border border-border-subtle bg-surface-card">
-              <img
-                src="/assets/images/projects/calmerceuticals.jpg"
-                alt="CalmerCeuticals"
-                class="w-full aspect-[16/7] md:h-[420px] object-cover object-center transition-transform duration-300 group-hover:scale-[1.015]"
-                loading="lazy"
-              />
-            </div>
-            <div class="flex flex-col gap-1">
-              <span class="text-eyebrow text-text-muted">SHOPIFY · E-COMMERCE</span>
-              <h3 class="heading-card text-text-primary group-hover:text-accent transition-colors">CALMERCEUTICALS</h3>
-              <span class="font-mono text-[12px] text-text-muted">calmerceuticals</span>
-            </div>
+          <a
+            href="/projects/calmerceuticals"
+            class="work-carousel-card group"
+            data-work-card
+            data-index="1"
+            data-title="CALMERCEUTICALS"
+            data-tech="SHOPIFY · E-COMMERCE"
+            data-slug="calmerceuticals"
+          >
+            <img
+              src="/assets/images/projects/calmerceuticals.jpg"
+              alt="CalmerCeuticals"
+              class="h-full w-full object-cover object-center"
+            />
           </a>
 
-          <!-- Project 3: VELORÉ -->
-          <a href="/projects/velore" class="group flex flex-col gap-5">
-            <div class="w-full overflow-hidden rounded-lg border border-border-subtle bg-surface-card">
-              <img
-                src="/assets/images/projects/velore.jpg"
-                alt="VELORÉ"
-                class="w-full aspect-[16/7] md:h-[420px] object-cover object-center transition-transform duration-300 group-hover:scale-[1.015]"
-                loading="lazy"
-              />
-            </div>
-            <div class="flex flex-col gap-1">
-              <span class="text-eyebrow text-text-muted">THREE.JS · GSAP · LENIS</span>
-              <h3 class="heading-card text-text-primary group-hover:text-accent transition-colors">VELORÉ</h3>
-              <span class="font-mono text-[12px] text-text-muted">velore</span>
-            </div>
+          <a
+            href="/projects/velore"
+            class="work-carousel-card group"
+            data-work-card
+            data-index="2"
+            data-title="VELORÉ"
+            data-tech="THREE.JS · GSAP · LENIS"
+            data-slug="velore"
+          >
+            <img
+              src="/assets/images/projects/velore.jpg"
+              alt="VELORÉ"
+              class="h-full w-full object-cover object-center"
+            />
           </a>
 
-          <!-- Project 4: EGGLO -->
-          <a href="/projects/egglo" class="group flex flex-col gap-5">
-            <div class="w-full overflow-hidden rounded-lg border border-border-subtle bg-surface-card">
-              <img
-                src="/assets/images/projects/egglo.jpg"
-                alt="EGGLO"
-                class="w-full aspect-[16/7] md:h-[420px] object-cover object-center transition-transform duration-300 group-hover:scale-[1.015]"
-                loading="lazy"
-              />
-            </div>
-            <div class="flex flex-col gap-1">
-              <span class="text-eyebrow text-text-muted">REACT · VITE · VERCEL</span>
-              <h3 class="heading-card text-text-primary group-hover:text-accent transition-colors">EGGLO</h3>
-              <span class="font-mono text-[12px] text-text-muted">egglo</span>
-            </div>
+          <a
+            href="/projects/egglo"
+            class="work-carousel-card group"
+            data-work-card
+            data-index="3"
+            data-title="EGGLO"
+            data-tech="REACT · VITE · VERCEL"
+            data-slug="egglo"
+          >
+            <img
+              src="/assets/images/projects/egglo.jpg"
+              alt="EGGLO"
+              class="h-full w-full object-cover object-center"
+            />
           </a>
 
-          <!-- Project 5: FORMA Coffee -->
-          <a href="/projects/forma-coffee" class="group flex flex-col gap-5">
-            <div class="w-full overflow-hidden rounded-lg border border-border-subtle bg-surface-card">
-              <img
-                src="/assets/images/projects/forma-coffee.jpg"
-                alt="FORMA Coffee"
-                class="w-full aspect-[16/7] md:h-[420px] object-cover object-center transition-transform duration-300 group-hover:scale-[1.015]"
-                loading="lazy"
-              />
-            </div>
-            <div class="flex flex-col gap-1">
-              <span class="text-eyebrow text-text-muted">THREE.JS · GSAP · VERCEL</span>
-              <h3 class="heading-card text-text-primary group-hover:text-accent transition-colors">FORMA COFFEE</h3>
-              <span class="font-mono text-[12px] text-text-muted">forma-coffee</span>
-            </div>
+          <a
+            href="/projects/forma-coffee"
+            class="work-carousel-card group"
+            data-work-card
+            data-index="4"
+            data-title="FORMA COFFEE"
+            data-tech="THREE.JS · GSAP · VERCEL"
+            data-slug="forma-coffee"
+          >
+            <img
+              src="/assets/images/projects/forma-coffee.jpg"
+              alt="FORMA Coffee"
+              class="h-full w-full object-cover object-center"
+            />
           </a>
+        </div>
+
+        <!-- Active Project Metadata & Progress Rail -->
+        <div class="container-site">
+          <div id="work-meta-bar" class="flex flex-col md:flex-row md:items-end justify-between gap-4 border-t border-border-subtle pt-5">
+            <div class="flex flex-col gap-1.5">
+              <div id="work-ticks" class="flex items-center gap-2 mb-1" role="tablist" aria-label="Featured projects">
+                <button type="button" data-work-tick="0" aria-label="Grayers Graphics" class="h-5 w-1.5 rounded-full bg-accent transition-colors"></button>
+                <button type="button" data-work-tick="1" aria-label="CalmerCeuticals" class="h-5 w-1.5 rounded-full bg-border-subtle hover:bg-text-muted transition-colors"></button>
+                <button type="button" data-work-tick="2" aria-label="VELORÉ" class="h-5 w-1.5 rounded-full bg-border-subtle hover:bg-text-muted transition-colors"></button>
+                <button type="button" data-work-tick="3" aria-label="EGGLO" class="h-5 w-1.5 rounded-full bg-border-subtle hover:bg-text-muted transition-colors"></button>
+                <button type="button" data-work-tick="4" aria-label="FORMA Coffee" class="h-5 w-1.5 rounded-full bg-border-subtle hover:bg-text-muted transition-colors"></button>
+              </div>
+              <span id="work-active-tech" class="text-eyebrow text-text-muted">WORDPRESS · WOOCOMMERCE</span>
+              <a id="work-active-title" href="/projects/grayers-graphics" class="heading-card text-accent hover:opacity-80 transition-opacity">GRAYERS GRAPHICS</a>
+              <span id="work-active-slug" class="font-mono text-[12px] text-text-muted">grayers-graphics</span>
+            </div>
+
+            <div class="flex items-center gap-6">
+              <span id="work-active-counter" class="font-mono text-[11px] uppercase tracking-[0.12em] text-text-muted">01 / 05</span>
+              <a id="work-active-link" href="/projects/grayers-graphics" class="tag-pill hover:border-accent hover:text-accent transition-colors">
+                VIEW PROJECT →
+              </a>
+            </div>
+          </div>
         </div>
       </div>
     </section>
