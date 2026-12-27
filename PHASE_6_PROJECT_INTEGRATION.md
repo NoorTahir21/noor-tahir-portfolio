@@ -33,9 +33,9 @@
 - **Updated with user-supplied screenshots:**
   - `assets/images/projects/calmerceuticals.jpg` (`1890 × 850`, `122.57 KB`)
   - `assets/images/projects/egglo.jpg` (`1876 × 822`, `86.34 KB`)
-  - `assets/images/projects/forma-coffee.jpg` (`1887 × 840`, `205.64 KB`)
+  - `assets/images/projects/forma-coffee.jpg` (`1860 × 770`, `166.83 KB`)
   - `assets/images/projects/grayers-graphics.jpg` (`1896 × 840`, `154.29 KB`)
-  - `assets/images/projects/velore.jpg` (`1904 × 840`, `151.72 KB`)
+  - `assets/images/projects/velore.jpg` (`1835 × 759`, `86.35 KB`)
 - **Responsive Image Sizing:** Updated project card images to `w-full aspect-[16/7] md:h-[420px] object-cover object-center` so wide screenshots render edge-to-edge on tablet (`768px`) and mobile (`390px`, `375px`) without horizontal cropping.
 - **Removed (after confirming zero remaining references):** `curamind.png`, `dakdekkers.png`, `package-free.png`.
 
