@@ -178,14 +178,35 @@ export function initAnimations() {
 
           workStage.classList.add("is-canvas-active");
 
-          // Preload project images from existing DOM <img> elements
+          // Preload project images and pre-render a cached blurred offscreen canvas per slide
           const slides = workCards.map((card) => {
             const domImg = card.querySelector("img");
             const img = new Image();
             img.src = domImg ? domImg.src : "";
+
+            const blurCanvas = document.createElement("canvas");
+            const buildBlurCache = () => {
+              if (!img.naturalWidth) return;
+              // Downscale slightly + single-pass blur once on load (zero runtime filter cost during scroll)
+              const bw = Math.min(720, img.naturalWidth);
+              const bh = Math.round((bw / img.naturalWidth) * img.naturalHeight);
+              blurCanvas.width = bw;
+              blurCanvas.height = bh;
+              const bctx = blurCanvas.getContext("2d");
+              bctx.filter = "blur(5px)";
+              bctx.drawImage(img, 0, 0, bw, bh);
+              bctx.filter = "none";
+            };
+            if (img.complete && img.naturalWidth > 0) {
+              buildBlurCache();
+            } else {
+              img.addEventListener("load", buildBlurCache, { once: true });
+            }
+
             return {
               card,
               img,
+              blurCanvas,
               href: card.getAttribute("href") || "#",
               title: card.dataset.title || "",
               tech: card.dataset.tech || "",
@@ -200,8 +221,7 @@ export function initAnimations() {
                 cardAngleWidth: 0.56,
                 stepAngle: 0.64,
                 radiusFactor: 0.56,
-                scrollPerCard: 540,
-                maxBlur: 6.5,
+                scrollPerCard: 420,
               };
             }
             if (vw >= 768) {
@@ -209,23 +229,21 @@ export function initAnimations() {
                 cardAngleWidth: 0.72,
                 stepAngle: 0.80,
                 radiusFactor: 0.54,
-                scrollPerCard: 440,
-                maxBlur: 4.5,
+                scrollPerCard: 360,
               };
             }
             return {
               cardAngleWidth: 0.86,
               stepAngle: 0.94,
               radiusFactor: 0.52,
-              scrollPerCard: 360,
-              maxBlur: 3,
+              scrollPerCard: 300,
             };
           };
 
           const resizeCanvas = () => {
-            const dpr = Math.min(window.devicePixelRatio || 1, 2);
+            const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
             const w = workStage.clientWidth || window.innerWidth;
-            const h = workStage.clientHeight || 420;
+            const h = workStage.clientHeight || 380;
             workCanvas.width = Math.round(w * dpr);
             workCanvas.height = Math.round(h * dpr);
             ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
@@ -269,7 +287,7 @@ export function initAnimations() {
             const radiusX = stageW * p.radiusFactor;
             const centerCardW = radiusX * p.cardAngleWidth;
             const baseCardH = Math.min(stageH * 0.82, centerCardW / 2.1);
-            const numSlices = 140;
+            const numSlices = 68;
 
             ctx.clearRect(0, 0, stageW, stageH);
 
@@ -284,17 +302,14 @@ export function initAnimations() {
               const thetaCenter = (i - currentProgress) * p.stepAngle;
               if (Math.abs(thetaCenter) > 1.75) return;
 
-              const blurPx = Math.min(p.maxBlur, dist * (p.maxBlur / 2.2));
-              const alpha = Math.max(0.14, 1 - Math.pow(Math.min(1, Math.abs(thetaCenter) / 1.55), 2.1) * 0.85);
+              const alpha = Math.max(0.16, 1 - Math.pow(Math.min(1, Math.abs(thetaCenter) / 1.55), 2.1) * 0.84);
+              const useBlur = dist >= 0.4 && s.blurCanvas.width > 0;
+              const source = useBlur ? s.blurCanvas : s.img;
+              const srcW = useBlur ? s.blurCanvas.width : s.img.naturalWidth;
+              const srcH = useBlur ? s.blurCanvas.height : s.img.naturalHeight;
 
               ctx.save();
               ctx.globalAlpha = alpha;
-              if (blurPx > 0.25) {
-                ctx.filter = `blur(${blurPx.toFixed(1)}px)`;
-              }
-
-              const srcW = s.img.naturalWidth;
-              const srcH = s.img.naturalHeight;
 
               for (let k = 0; k < numSlices; k++) {
                 const t = k / (numSlices - 1) - 0.5;
@@ -316,7 +331,7 @@ export function initAnimations() {
                 const sw = srcW / numSlices;
 
                 ctx.drawImage(
-                  s.img,
+                  source,
                   sx,
                   0,
                   sw,
