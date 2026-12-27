@@ -218,24 +218,24 @@ export function initAnimations() {
             const vw = window.innerWidth;
             if (vw >= 1024) {
               return {
-                cardAngleWidth: 0.56,
-                stepAngle: 0.64,
-                radiusFactor: 0.56,
+                cardAngleWidth: 0.74,
+                stepAngle: 0.84,
+                radiusFactor: 0.62,
                 scrollPerCard: 420,
               };
             }
             if (vw >= 768) {
               return {
-                cardAngleWidth: 0.72,
-                stepAngle: 0.80,
-                radiusFactor: 0.54,
+                cardAngleWidth: 0.86,
+                stepAngle: 0.96,
+                radiusFactor: 0.60,
                 scrollPerCard: 360,
               };
             }
             return {
-              cardAngleWidth: 0.86,
-              stepAngle: 0.94,
-              radiusFactor: 0.52,
+              cardAngleWidth: 0.96,
+              stepAngle: 1.06,
+              radiusFactor: 0.56,
               scrollPerCard: 300,
             };
           };
@@ -286,7 +286,7 @@ export function initAnimations() {
             const p = getParams();
             const radiusX = stageW * p.radiusFactor;
             const centerCardW = radiusX * p.cardAngleWidth;
-            const baseCardH = Math.min(stageH * 0.82, centerCardW / 2.1);
+            const baseCardH = Math.min(stageH * 0.88, centerCardW / 1.95);
             const numSlices = 68;
 
             ctx.clearRect(0, 0, stageW, stageH);

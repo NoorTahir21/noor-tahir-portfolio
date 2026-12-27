@@ -1,7 +1,7 @@
 /* Motion, 3D Curved Wavy Project Filmstrip & Reduced-Motion styles */
 
 .work-carousel-stage {
-  height: 260px;
+  height: 300px;
 }
 
 .work-carousel-stage.is-canvas-active .work-carousel-card {
@@ -21,13 +21,13 @@
 
 @media (min-width: 768px) {
   .work-carousel-stage {
-    height: 320px;
+    height: 390px;
   }
 }
 
 @media (min-width: 1024px) {
   .work-carousel-stage {
-    height: 380px;
+    height: 480px;
   }
 }
 
