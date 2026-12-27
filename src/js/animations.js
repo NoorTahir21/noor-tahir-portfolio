@@ -37,6 +37,45 @@ export function initAnimations() {
       }
 
       animationContext = gsap.context(() => {
+        // 0. Hero entrance: typewriter name + portrait slide-in from right
+        const nameEl = document.getElementById("hero-name-text");
+        const cursorEl = document.getElementById("hero-name-cursor");
+        if (nameEl) {
+          const fullText = nameEl.dataset.text || nameEl.textContent || "NOOR TAHIR";
+          const typer = { count: 0 };
+          nameEl.textContent = "";
+          gsap.to(typer, {
+            count: fullText.length,
+            duration: 0.9,
+            delay: 0.15,
+            ease: "none",
+            onUpdate: () => {
+              nameEl.textContent = fullText.slice(0, Math.round(typer.count));
+            },
+          });
+        }
+        if (cursorEl) {
+          gsap.to(cursorEl, {
+            opacity: 0,
+            duration: 0.55,
+            repeat: -1,
+            yoyo: true,
+            ease: "steps(1)",
+          });
+        }
+
+        const heroPortrait = document.getElementById("hero-portrait-wrap");
+        if (heroPortrait) {
+          gsap.from(heroPortrait, {
+            x: 80,
+            opacity: 0,
+            duration: 0.9,
+            delay: 0.1,
+            ease: "power3.out",
+            clearProps: "transform,opacity",
+          });
+        }
+
         // 1. Hero ambient drifting particle stars
         const particles = gsap.utils.toArray("#hero-particles [data-particle]");
         particles.forEach((dot, idx) => {
