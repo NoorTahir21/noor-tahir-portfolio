@@ -20,7 +20,7 @@
 | Asset Name | Original URL / Source | Local Path | Format | Dimensions | File Size | Usage |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
 | **Noor Tahir Portrait** | Enhanced portrait composited onto original teal background | `assets/images/profile/noor-tahir-portrait.jpg` | JPEG | `1248 × 1248` | `160.00 KB` (`163,844 B`) | Hero portrait, Footer portrait, `/about` portrait |
-| **CalmerCeuticals Screenshot** | User-uploaded screenshot of `https://calmerceuticals.com/` | `assets/images/projects/calmerceuticals.jpg` | JPEG | `1890 × 850` | `122.57 KB` (`125,507 B`) | Homepage `04 / MY WORK`, `/projects`, `/projects/calmerceuticals` |
+| **CalmerCeuticals Screenshot** | User-uploaded screenshot of `https://calmerceuticals.com/` | `assets/images/projects/calmerceuticals.jpg` | JPEG | `1892 × 918` | `146.54 KB` (`150,058 B`) | Homepage `04 / MY WORK`, `/projects`, `/projects/calmerceuticals` |
 | **EGGLO Screenshot** | User-uploaded screenshot of `https://egglo.vercel.app/` | `assets/images/projects/egglo.jpg` | JPEG | `1876 × 822` | `86.34 KB` (`88,417 B`) | `/projects`, `/projects/egglo` |
 | **FORMA Coffee Screenshot** | User-uploaded screenshot of `https://forma-coffee-three.vercel.app/` | `assets/images/projects/forma-coffee.jpg` | JPEG | `1860 × 770` | `166.83 KB` (`170,831 B`) | Homepage `04 / MY WORK`, `/projects`, `/projects/forma-coffee` |
 | **VELORÉ Screenshot** | User-uploaded screenshot of `https://velore-seven.vercel.app/` | `assets/images/projects/velore.jpg` | JPEG | `1835 × 759` | `86.35 KB` (`88,420 B`) | Homepage `04 / MY WORK`, `/projects`, `/projects/velore` |

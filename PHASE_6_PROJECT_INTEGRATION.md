@@ -31,7 +31,7 @@
 ## 3. Assets Added & Cleaned Up
 
 - **Updated with user-supplied screenshots:**
-  - `assets/images/projects/calmerceuticals.jpg` (`1890 × 850`, `122.57 KB`)
+  - `assets/images/projects/calmerceuticals.jpg` (`1892 × 918`, `146.54 KB`)
   - `assets/images/projects/egglo.jpg` (`1876 × 822`, `86.34 KB`)
   - `assets/images/projects/forma-coffee.jpg` (`1860 × 770`, `166.83 KB`)
   - `assets/images/projects/grayers-graphics.jpg` (`1896 × 840`, `154.29 KB`)
