@@ -36,4 +36,20 @@
     <loc>https://noor-tahir-portfolio.vercel.app/projects/grayers-graphics</loc>
     <priority>0.8</priority>
   </url>
+  <url>
+    <loc>https://noor-tahir-portfolio.vercel.app/projects/dakdekkers</loc>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://noor-tahir-portfolio.vercel.app/projects/it-experts</loc>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://noor-tahir-portfolio.vercel.app/projects/package-free</loc>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://noor-tahir-portfolio.vercel.app/projects/margaux</loc>
+    <priority>0.8</priority>
+  </url>
 </urlset>
